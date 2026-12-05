@@ -1,32 +1,29 @@
 <div align="center">
   <img src="assets/luma-banner.svg" alt="Luma, your gaming life at home" width="100%">
 
-  <h3>Your PC games, together in one welcoming home.</h3>
+  <h3>A controller-first home for your PC games</h3>
 
   <p>
-    <img src="https://img.shields.io/badge/status-no%20public%20releases%20yet-687a73?style=flat-square" alt="No public releases yet">
-    <img src="https://img.shields.io/badge/platform-Windows%20%2B%20Linux-226c55?style=flat-square" alt="Windows and Linux">
-  </p>
-
-  <p>
-    <a href="#release-status">Release status</a> ·
-    <a href="#about-luma">About Luma</a> ·
-    <a href="https://github.com/LordYamoshi/Luma-releases/issues/new">Say hello</a>
+    <a href="https://github.com/LordYamoshi/Luma-releases/releases/tag/v1.0.0-early-access.1">Download the preview</a> ·
+    <a href="https://github.com/LordYamoshi/Luma-releases/releases">Release notes</a> ·
+    <a href="https://github.com/LordYamoshi/Luma-releases/issues/new">Send feedback</a>
   </p>
 </div>
 
----
+## Download Luma
 
-## Release status
+**1.0.0-Preview-RC1** is the first public Early Access build, available for **Windows x64**. There is no Stable release or Linux installer yet.
 
-There aren't any public downloads yet. This is where they'll appear when they're ready. Until then, here's a quick look at Luma.
+On the [RC1 release page](https://github.com/LordYamoshi/Luma-releases/releases/tag/v1.0.0-early-access.1), open **Assets** and download **Luma-early-access-Setup.exe**. The installer is unsigned, so Windows may show a publisher warning. A SHA-256 checksum is included alongside the download.
 
-## About Luma
+This build installs and updates manually. In-app updates are not live yet. Once the update-enabled build is available, you’ll install it once from GitHub. From then on, Luma can download Early Access updates in the background and wait for you to choose **Restart and update**.
 
-Luma gives your PC games a home of their own. Pick up a controller on the couch, or use a keyboard and mouse at your desk. Either way, your games stay at the center.
+## What to try
 
-This repository is where we'll share Luma downloads and release notes once they're ready. The application is being built separately.
+Pick an Aurora colour on first launch, or skip setup and go straight to Home. Add a game source, browse your library with a controller, and launch a game. You can also use a keyboard and mouse.
 
-## Questions or ideas?
+Luma does not include games, ROMs, or emulators. This repository hosts downloads and release notes.
 
-Got a question or an idea for Luma? [Open an issue and tell us about it](https://github.com/LordYamoshi/Luma-releases/issues/new).
+## Feedback
+
+If something doesn’t work, [open an issue](https://github.com/LordYamoshi/Luma-releases/issues/new). Include your Luma version, the controller you used (if any), and the screen where you got stuck.
