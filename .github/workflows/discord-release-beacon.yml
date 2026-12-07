@@ -44,9 +44,43 @@ jobs:
           hook = os.environ.get("DISCORD_WEBHOOK", "")
           if not re.fullmatch(r"https://discord\.com/api/webhooks/\d+/[A-Za-z0-9_-]+", hook):
               raise SystemExit("Set the LUMA_RELEASE_BEACON_WEBHOOK Actions secret.")
-          message = "\n".join([f"**Luma {channel} {tag.lstrip('vV')} is out.**", "",
-                               f"[Downloads and patch notes]({url})", "", *tips])
-          body = json.dumps({"content": message, "allowed_mentions": {"parse": []}}).encode()
+          notes = (release.get("body") or "").replace("\r\n", "\n").replace("\r", "\n")
+          notes = re.sub(r"<!--.*?-->", "", notes, flags=re.DOTALL).strip()
+
+          def utf16_length(value):
+              return len(value.encode("utf-16-le")) // 2
+
+          # Reserve room for the label, a clean fence close, and the full-notes link.
+          if utf16_length(notes) > 3700:
+              excerpt = notes.encode("utf-16-le")[:7200].decode("utf-16-le", errors="ignore")
+              breaks = [excerpt.rfind("\n\n"), excerpt.rfind("\n"), excerpt.rfind(" ")]
+              cut = next((point for point in breaks if point >= len(excerpt) * 0.8), len(excerpt))
+              notes = excerpt[:cut].rstrip()
+              fence = None
+              for line in notes.splitlines():
+                  match = re.match(r"^\s*(`{3,}|~{3,})(.*)$", line)
+                  if match:
+                      mark, tail = match.groups()
+                      if fence is None:
+                          fence = mark if len(mark) <= 64 else None
+                      elif mark[0] == fence[0] and len(mark) >= len(fence) and not tail.strip():
+                          fence = None
+              if fence:
+                  notes += "\n" + fence
+              notes += "\n\n… [Read the full patch notes on GitHub](" + url + ")"
+
+          version = tag[1:] if tag[0] in "vV" else tag
+          title = f"Luma {channel} {version}"
+          embed = {
+              "title": title,
+              "url": url,
+              "description": "**Patch notes**\n\n" + notes if notes else
+                             "No patch notes were added for this release.",
+              "color": 0x9B7CF6 if release["prerelease"] else 0x52C9B0,
+              "fields": [{"name": "Downloads", "value": "[View release assets](" + url + "#release-assets)\n"
+                          + "\n".join(tips)}],
+          }
+          body = json.dumps({"embeds": [embed], "allowed_mentions": {"parse": []}}).encode()
           request = urllib.request.Request(hook + "?wait=true", data=body,
                                            headers={"Content-Type": "application/json"}, method="POST")
           class NoRedirect(urllib.request.HTTPRedirectHandler):
