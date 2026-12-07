@@ -29,17 +29,33 @@ jobs:
               raise SystemExit("Unexpected release tag.")
           url = "https://github.com/LordYamoshi/Luma-releases/releases/tag/" + urllib.parse.quote(tag, safe="")
           channel = "Early Access" if release["prerelease"] else "Stable"
-          assets = [a["name"].lower() for a in release.get("assets", []) if a.get("state") == "uploaded"]
-          tips = []
-          if any(name.endswith(".exe") and "setup" in name for name in assets):
-              tips.append("**Windows:** Download and run the Setup installer.")
-          if any(name.endswith(".appimage") for name in assets):
-              tips.append("**Linux:** Download the AppImage, make it executable, and open it.")
-          if any("linux" in name and name.endswith(".tar.gz") for name in assets):
-              tips.append("**Linux (manual install):** Use the Linux .tar.gz from Assets.")
-          if not tips:
+          download_base = url.replace("/releases/tag/", "/releases/download/", 1) + "/"
+          groups = (
+              ("Windows", "Download Setup (.exe)", lambda name: name.endswith(".exe") and "setup" in name),
+              ("Linux", "Download AppImage", lambda name: name.endswith(".appimage")),
+              ("Linux (manual)", "Download .tar.gz", lambda name: "linux" in name and name.endswith(".tar.gz")),
+          )
+          assets = sorted({a["name"] for a in release.get("assets", []) if a.get("state") == "uploaded"
+                           and isinstance(a.get("name"), str) and not re.search(r"[/\\\x00-\x1f]", a["name"])},
+                          key=lambda name: (name.lower(), name))
+          downloads = []
+          extra_files = False
+          for platform, label, matches in groups:
+              candidates = [name for name in assets if matches(name.lower())]
+              if not candidates:
+                  continue
+              extra_files |= len(candidates) > 1
+              direct_url = download_base + urllib.parse.quote(candidates[0], safe="")
+              line = f"**{platform}:** [{label}]({direct_url})"
+              # A pathological asset name should not invalidate the entire Discord embed.
+              if len(line) > 285:
+                  line = f"**{platform}:** [See this file on GitHub]({url})"
+              downloads.append(line)
+          if not downloads:
               print("No supported installer attached; no announcement sent.")
               raise SystemExit(0)
+          if extra_files:
+              downloads.append(f"[See other builds on GitHub]({url})")
 
           hook = os.environ.get("DISCORD_WEBHOOK", "")
           if not re.fullmatch(r"https://discord\.com/api/webhooks/\d+/[A-Za-z0-9_-]+", hook):
@@ -50,24 +66,65 @@ jobs:
           def utf16_length(value):
               return len(value.encode("utf-16-le")) // 2
 
-          # Reserve room for the label, a clean fence close, and the full-notes link.
-          if utf16_length(notes) > 3700:
-              excerpt = notes.encode("utf-16-le")[:7200].decode("utf-16-le", errors="ignore")
-              breaks = [excerpt.rfind("\n\n"), excerpt.rfind("\n"), excerpt.rfind(" ")]
+          fence_pattern = re.compile(r"^\s*(`{3,}|~{3,})(.*)$")
+
+          def next_fence(line, fence):
+              match = fence_pattern.match(line)
+              if match:
+                  mark, tail = match.groups()
+                  if fence is None:
+                      return mark
+                  if mark[0] == fence[0] and len(mark) >= len(fence) and not tail.strip():
+                      return None
+              return fence
+
+          def extract_alerts(markdown):
+              lines, plain = markdown.splitlines(), []
+              alerts = {"WARNING": [], "IMPORTANT": []}
+              fence, i = None, 0
+              while i < len(lines):
+                  line = lines[i]
+                  header = re.fullmatch(r" {0,3}>\s*\[!(WARNING|IMPORTANT)\]\s*", line, re.IGNORECASE)
+                  if header and fence is None:
+                      i += 1
+                      block = []
+                      while i < len(lines):
+                          quote = re.match(r"^ {0,3}> ?(.*)$", lines[i])
+                          if not quote or re.fullmatch(r"\s*\[![A-Z]+\]\s*", quote[1], re.IGNORECASE):
+                              break
+                          block.append(quote[1])
+                          i += 1
+                      body = "\n".join(block).strip()
+                      if body:
+                          alerts[header[1].upper()].append(body)
+                      continue
+                  fence = next_fence(line, fence)
+                  plain.append(line)
+                  i += 1
+              return "\n".join(plain).strip(), alerts
+
+          def clip_markdown(value, limit):
+              if utf16_length(value) <= limit:
+                  return value
+              excerpt = value.encode("utf-16-le")[:2 * (limit - 225)].decode("utf-16-le", errors="ignore")
+              breaks = (excerpt.rfind("\n\n"), excerpt.rfind("\n"), excerpt.rfind(" "))
               cut = next((point for point in breaks if point >= len(excerpt) * 0.8), len(excerpt))
-              notes = excerpt[:cut].rstrip()
+              excerpt = excerpt[:cut].rstrip()
               fence = None
-              for line in notes.splitlines():
-                  match = re.match(r"^\s*(`{3,}|~{3,})(.*)$", line)
-                  if match:
-                      mark, tail = match.groups()
-                      if fence is None:
-                          fence = mark if len(mark) <= 64 else None
-                      elif mark[0] == fence[0] and len(mark) >= len(fence) and not tail.strip():
-                          fence = None
+              for line in excerpt.splitlines():
+                  fence = next_fence(line, fence)
               if fence:
-                  notes += "\n" + fence
-              notes += "\n\n… [Read the full patch notes on GitHub](" + url + ")"
+                  excerpt += "\n" + fence[:64]
+              return excerpt + "\n\n… [Read the full notes on GitHub](" + url + ")"
+
+          notes, alerts = extract_alerts(notes)
+          notes = clip_markdown(notes, 3200)
+          fields = [
+              {"name": label, "value": clip_markdown("\n\n".join(alerts[kind]), 800)}
+              for kind, label in (("WARNING", "⚠️ Warning"), ("IMPORTANT", "❗ Important"))
+              if alerts[kind]
+          ]
+          fields.append({"name": "Downloads", "value": "\n".join(downloads)})
 
           version = tag[1:] if tag[0] in "vV" else tag
           title = f"Luma {channel} {version}"
@@ -75,10 +132,9 @@ jobs:
               "title": title,
               "url": url,
               "description": "**Patch notes**\n\n" + notes if notes else
-                             "No patch notes were added for this release.",
-              "color": 0x9B7CF6 if release["prerelease"] else 0x52C9B0,
-              "fields": [{"name": "Downloads", "value": "[View release assets](" + url + "#release-assets)\n"
-                          + "\n".join(tips)}],
+                             ("See the notes below." if any(alerts.values()) else "No patch notes were added for this release."),
+              "color": 0xF5A623 if release["prerelease"] else 0x57F287,
+              "fields": fields,
           }
           body = json.dumps({"embeds": [embed], "allowed_mentions": {"parse": []}}).encode()
           request = urllib.request.Request(hook + "?wait=true", data=body,
