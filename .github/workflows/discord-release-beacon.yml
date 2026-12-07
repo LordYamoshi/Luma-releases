@@ -76,7 +76,7 @@ jobs:
               "url": url,
               "description": "**Patch notes**\n\n" + notes if notes else
                              "No patch notes were added for this release.",
-              "color": 0x9B7CF6 if release["prerelease"] else 0x52C9B0,
+              "color": 0xF5A623 if release["prerelease"] else 0x57F287,
               "fields": [{"name": "Downloads", "value": "[View release assets](" + url + "#release-assets)\n"
                           + "\n".join(tips)}],
           }
