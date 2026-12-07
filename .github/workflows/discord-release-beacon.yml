@@ -1,0 +1,64 @@
+name: Announce published Luma releases
+on:
+  release:
+    types: [published]
+permissions: {}
+jobs:
+  announce:
+    if: github.repository == 'LordYamoshi/Luma-releases' && !github.event.release.draft
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Post to Release Beacon
+        env:
+          DISCORD_WEBHOOK: ${{ secrets.LUMA_RELEASE_BEACON_WEBHOOK }}
+        run: |
+          python3 - <<'PY'
+          import json, os, re, urllib.error, urllib.parse, urllib.request
+
+          with open(os.environ["GITHUB_EVENT_PATH"], encoding="utf-8") as file:
+              event = json.load(file)
+          if (event.get("action") != "published"
+                  or event.get("repository", {}).get("full_name") != "LordYamoshi/Luma-releases"):
+              raise SystemExit("Not a Luma release publication.")
+          release = event["release"]
+          if release["draft"] or not release["published_at"]:
+              raise SystemExit("Release is not public.")
+          tag = release["tag_name"]
+          if not re.fullmatch(r"[vV]?[0-9][A-Za-z0-9.+-]{0,79}", tag):
+              raise SystemExit("Unexpected release tag.")
+          url = "https://github.com/LordYamoshi/Luma-releases/releases/tag/" + urllib.parse.quote(tag, safe="")
+          channel = "Early Access" if release["prerelease"] else "Stable"
+          assets = [a["name"].lower() for a in release.get("assets", []) if a.get("state") == "uploaded"]
+          tips = []
+          if any(name.endswith(".exe") and "setup" in name for name in assets):
+              tips.append("**Windows:** Download and run the Setup installer.")
+          if any(name.endswith(".appimage") for name in assets):
+              tips.append("**Linux:** Download the AppImage, make it executable, and open it.")
+          if any("linux" in name and name.endswith(".tar.gz") for name in assets):
+              tips.append("**Linux (manual install):** Use the Linux .tar.gz from Assets.")
+          if not tips:
+              print("No supported installer attached; no announcement sent.")
+              raise SystemExit(0)
+
+          hook = os.environ.get("DISCORD_WEBHOOK", "")
+          if not re.fullmatch(r"https://discord\.com/api/webhooks/\d+/[A-Za-z0-9_-]+", hook):
+              raise SystemExit("Set the LUMA_RELEASE_BEACON_WEBHOOK Actions secret.")
+          message = "\n".join([f"**Luma {channel} {tag.lstrip('vV')} is out.**", "",
+                               f"[Downloads and patch notes]({url})", "", *tips])
+          body = json.dumps({"content": message, "allowed_mentions": {"parse": []}}).encode()
+          request = urllib.request.Request(hook + "?wait=true", data=body,
+                                           headers={"Content-Type": "application/json"}, method="POST")
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, *args, **kwargs):
+                  return None
+          try:
+              with urllib.request.build_opener(NoRedirect()).open(request, timeout=15) as result:
+                  if not json.load(result).get("id"):
+                      raise SystemExit("Discord did not confirm the post.")
+          except urllib.error.HTTPError as error:
+              raise SystemExit(f"Discord rejected the announcement: HTTP {error.code}.") from None
+          except (urllib.error.URLError, TimeoutError, ValueError):
+              raise SystemExit("Discord delivery could not be verified. Check the channel before retrying.") from None
+          print("Discord confirmed the announcement.")
+          PY
