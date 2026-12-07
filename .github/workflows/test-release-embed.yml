@@ -1,0 +1,74 @@
+name: Verify release beacon embeds
+on:
+  push:
+    branches: ['feature/release-beacon-patch-notes']
+    paths: ['.github/workflows/test-release-embed.yml']
+permissions: {}
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Test Discord embed rendering without live delivery
+        run: |
+          python3 - <<'PY'
+          import io, json, os, tempfile, urllib.request
+          from unittest.mock import patch
+          script = compile("import json, os, re, urllib.error, urllib.parse, urllib.request\n\nwith open(os.environ[\"GITHUB_EVENT_PATH\"], encoding=\"utf-8\") as file:\n    event = json.load(file)\nif (event.get(\"action\") != \"published\"\n        or event.get(\"repository\", {}).get(\"full_name\") != \"LordYamoshi/Luma-releases\"):\n    raise SystemExit(\"Not a Luma release publication.\")\nrelease = event[\"release\"]\nif release[\"draft\"] or not release[\"published_at\"]:\n    raise SystemExit(\"Release is not public.\")\ntag = release[\"tag_name\"]\nif not re.fullmatch(r\"[vV]?[0-9][A-Za-z0-9.+-]{0,79}\", tag):\n    raise SystemExit(\"Unexpected release tag.\")\nurl = \"https://github.com/LordYamoshi/Luma-releases/releases/tag/\" + urllib.parse.quote(tag, safe=\"\")\nchannel = \"Early Access\" if release[\"prerelease\"] else \"Stable\"\nassets = [a[\"name\"].lower() for a in release.get(\"assets\", []) if a.get(\"state\") == \"uploaded\"]\ntips = []\nif any(name.endswith(\".exe\") and \"setup\" in name for name in assets):\n    tips.append(\"**Windows:** Download and run the Setup installer.\")\nif any(name.endswith(\".appimage\") for name in assets):\n    tips.append(\"**Linux:** Download the AppImage, make it executable, and open it.\")\nif any(\"linux\" in name and name.endswith(\".tar.gz\") for name in assets):\n    tips.append(\"**Linux (manual install):** Use the Linux .tar.gz from Assets.\")\nif not tips:\n    print(\"No supported installer attached; no announcement sent.\")\n    raise SystemExit(0)\n\nhook = os.environ.get(\"DISCORD_WEBHOOK\", \"\")\nif not re.fullmatch(r\"https://discord\\.com/api/webhooks/\\d+/[A-Za-z0-9_-]+\", hook):\n    raise SystemExit(\"Set the LUMA_RELEASE_BEACON_WEBHOOK Actions secret.\")\nnotes = (release.get(\"body\") or \"\").replace(\"\\r\\n\", \"\\n\").replace(\"\\r\", \"\\n\")\nnotes = re.sub(r\"<!--.*?-->\", \"\", notes, flags=re.DOTALL).strip()\n\ndef utf16_length(value):\n    return len(value.encode(\"utf-16-le\")) // 2\n\n# Reserve room for the label, a clean fence close, and the full-notes link.\nif utf16_length(notes) > 3700:\n    excerpt = notes.encode(\"utf-16-le\")[:7200].decode(\"utf-16-le\", errors=\"ignore\")\n    breaks = [excerpt.rfind(\"\\n\\n\"), excerpt.rfind(\"\\n\"), excerpt.rfind(\" \")]\n    cut = next((point for point in breaks if point >= len(excerpt) * 0.8), len(excerpt))\n    notes = excerpt[:cut].rstrip()\n    fence = None\n    for line in notes.splitlines():\n        match = re.match(r\"^\\s*(`{3,}|~{3,})(.*)$\", line)\n        if match:\n            mark, tail = match.groups()\n            if fence is None:\n                fence = mark if len(mark) <= 64 else None\n            elif mark[0] == fence[0] and len(mark) >= len(fence) and not tail.strip():\n                fence = None\n    if fence:\n        notes += \"\\n\" + fence\n    notes += \"\\n\\n… [Read the full patch notes on GitHub](\" + url + \")\"\n\nversion = tag[1:] if tag[0] in \"vV\" else tag\ntitle = f\"Luma {channel} {version}\"\nembed = {\n    \"title\": title,\n    \"url\": url,\n    \"description\": \"**Patch notes**\\n\\n\" + notes if notes else\n                   \"No patch notes were added for this release.\",\n    \"color\": 0x9B7CF6 if release[\"prerelease\"] else 0x52C9B0,\n    \"fields\": [{\"name\": \"Downloads\", \"value\": \"[View release assets](\" + url + \"#release-assets)\\n\"\n                + \"\\n\".join(tips)}],\n}\nbody = json.dumps({\"embeds\": [embed], \"allowed_mentions\": {\"parse\": []}}).encode()\nrequest = urllib.request.Request(hook + \"?wait=true\", data=body,\n                                 headers={\"Content-Type\": \"application/json\"}, method=\"POST\")\nclass NoRedirect(urllib.request.HTTPRedirectHandler):\n    def redirect_request(self, *args, **kwargs):\n        return None\ntry:\n    opener = urllib.request.build_opener(NoRedirect())\n    opener.addheaders = [(\"User-Agent\", \"DiscordBot (https://github.com/LordYamoshi/Luma-releases, 1.0)\")]\n    with opener.open(request, timeout=15) as result:\n        if not json.load(result).get(\"id\"):\n            raise SystemExit(\"Discord did not confirm the post.\")\nexcept urllib.error.HTTPError as error:\n    raise SystemExit(f\"Discord rejected the announcement: HTTP {error.code}.\") from None\nexcept (urllib.error.URLError, TimeoutError, ValueError):\n    raise SystemExit(\"Discord delivery could not be verified. Check the channel before retrying.\") from None\nprint(\"Discord confirmed the announcement.\")", "release-beacon", "exec")
+          repo = "LordYamoshi/Luma-releases"
+          def units(s):
+              return len(s.encode("utf-16-le")) // 2
+          
+          def render(notes, early=False, assets=("Luma-Setup.exe", "Luma-Linux.AppImage", "Luma-Linux.tar.gz"), draft=False):
+              captured = []
+              class Transport:
+                  addheaders = []
+                  def open(self, request, timeout):
+                      assert request.full_url == "https://discord.com/api/webhooks/0/mock?wait=true"
+                      assert timeout == 15
+                      assert self.addheaders[0][0] == "User-Agent"
+                      captured.append(json.loads(request.data))
+                      return io.BytesIO(b'{"id":"123"}')
+              with tempfile.TemporaryDirectory() as tmp:
+                  path = os.path.join(tmp, "event.json")
+                  with open(path, "w", encoding="utf-8") as file:
+                      json.dump({"action": "published", "repository": {"full_name": repo}, "release": {
+                          "draft": draft, "published_at": "2026-01-01", "tag_name": "v1.0.0-EA-RC1" if early else "v1.0.0",
+                          "prerelease": early, "body": notes, "assets": [{"name": n, "state": "uploaded"} for n in assets]
+                      }}, file)
+                  with patch.dict(os.environ, {"GITHUB_EVENT_PATH": path, "DISCORD_WEBHOOK": "https://discord.com/api/webhooks/0/mock"}), patch.object(urllib.request, "build_opener", return_value=Transport()):
+                      try:
+                          exec(script, {"__name__": "__main__"})
+                      except SystemExit as error:
+                          assert not captured and (draft or error.code == 0)
+              if not captured:
+                  return None
+              assert len(captured) == 1
+              payload = captured[0]
+              assert payload["allowed_mentions"] == {"parse": []} and "content" not in payload
+              assert len(payload["embeds"]) == 1
+              e = payload["embeds"][0]
+              assert units(e["description"]) <= 4096 and units(e["fields"][0]["value"]) <= 1024
+              assert sum(units(s) for s in [e["title"], e["description"], e["fields"][0]["name"], e["fields"][0]["value"]]) <= 6000
+              return e
+          
+          notes = "### New\n- Folder previews\n\n### Fixed\n- Controller focus\n\n<!-- hidden -->"
+          stable = render(notes)
+          early = render(notes, early=True, assets=("Luma-Linux.AppImage",))
+          assert stable["title"] == "Luma Stable 1.0.0" and early["title"] == "Luma Early Access 1.0.0-EA-RC1"
+          assert stable["color"] != early["color"]
+          assert "Folder previews" in stable["description"] and "hidden" not in stable["description"]
+          assert "Windows" in stable["fields"][0]["value"] and "manual install" in stable["fields"][0]["value"]
+          assert "Windows" not in early["fields"][0]["value"] and "manual install" not in early["fields"][0]["value"]
+          assert early["url"].endswith("/v1.0.0-EA-RC1")
+          assert "No patch notes" in render(None)["description"]
+          long = render("```text\n" + "🌌" * 2500)["description"]
+          assert "\n```\n\n… [Read the full patch notes" in long and units(long) <= 4096
+          assert render("notes", assets=()) is None
+          assert render("notes", draft=True) is None
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as summary:
+              summary.write("# Release embed previews\nThese examples were rendered without posting to Discord.\n\n")
+              for e in (stable, early):
+                  summary.write(f"## {e['title']}\n\n{e['description']}\n\n**Downloads**\n\n{e['fields'][0]['value']}\n\n")
+              summary.write("Passed: channel labels and colors, releases links, installer filtering, empty notes, long notes, emoji limits, code fences, disabled mentions, draft filtering, and no-installer filtering.\n")
+          PY
