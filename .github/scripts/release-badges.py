@@ -5,6 +5,7 @@ from datetime import datetime
 from html import escape
 from pathlib import Path
 from urllib.parse import quote
+from urllib.request import Request, urlopen
 
 REPO = "https://github.com/LordYamoshi/Luma-releases"
 START = "    <!-- release-versions:start -->"
@@ -33,6 +34,28 @@ def svg(label, version, color):
         f'<text x="{left / 2:g}" y="14">{label}</text>'
         f'<text x="{left + right / 2:g}" y="14">{escape(version)}</text></g></svg>\n'
     )
+
+
+def refresh_discord_badge():
+    path = Path("assets/badges/discord.svg")
+    request = Request(
+        "https://discord.com/api/v10/invites/pSjsdYhJRv?with_counts=true",
+        headers={"Accept": "application/json", "User-Agent": f"LumaREADME ({REPO}, 1.0)"},
+    )
+    try:
+        with urlopen(request, timeout=10) as response:
+            invite = json.load(response)
+        count = invite["approximate_member_count"]
+        if invite["guild"]["id"] != "1579621893177217045" or type(count) is not int or count < 0:
+            raise ValueError("Unexpected Discord invite or member count")
+    except (OSError, KeyError, TypeError, ValueError):
+        if not path.is_file():
+            raise
+        print("Discord count unavailable; keeping the last verified badge.")
+        return
+    text = f"{count:,} {'member' if count == 1 else 'members'}"
+    path.write_bytes(svg("Discord", text, "#4C56CE").encode("utf-8"))
+    print(f"Discord: {text}")
 
 
 def main():
@@ -76,3 +99,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+    refresh_discord_badge()
