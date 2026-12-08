@@ -27,7 +27,7 @@ Luma runs on Windows and Linux. It brings the games you already have together in
 
 | Platform | Download |
 | --- | --- |
-| Windows x64 | [Setup (.exe)](https://github.com/LordYamoshi/Luma-releases/releases/download/v1.0.0-EA-RC1/Luma-early-access-Setup.exe) You can leave the .nupkg alone; Luma uses it for updates. |
+| Windows x64 | [Setup ](https://github.com/LordYamoshi/Luma-releases/releases/download/v1.0.0-EA-RC1/Luma-early-access-Setup.exe) You can leave the .nupkg alone; Luma uses it for updates. |
 | Linux x64 | [AppImage](https://github.com/LordYamoshi/Luma-releases/releases/download/v1.0.0-EA-RC1/Luma-1.0.0-EA-RC1_Linux-x64.AppImage) for in-app updates, or [.tar.gz](https://github.com/LordYamoshi/Luma-releases/releases/download/v1.0.0-EA-RC1/Linux-Luma-1.0.0-EA-RC1-x64.tar.gz) for manual installs and updates. |
 
 If you're on an older Preview RC build, install this one manually once. After that, Luma can download Early Access updates for the Windows installer and Linux AppImage. You choose when to install them.
