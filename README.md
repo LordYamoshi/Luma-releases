@@ -4,15 +4,10 @@
   <h3>A controller-first home for your PC games</h3>
 
   <p>
-    <a href="https://github.com/LordYamoshi/Luma-releases/releases">Downloads</a> ·
-    <a href="https://github.com/LordYamoshi/Luma-releases/releases/tag/v1.0.0-EA-RC1">Patch notes</a> ·
-    <a href="https://discord.gg/pSjsdYhJRv">Discord</a> ·
-    <a href="https://github.com/LordYamoshi/Luma-releases/issues/new">Report a bug</a> ·
-    <a href="#getting-started">Quick start</a>
-  </p>
-  <p>
-    <a href="https://github.com/LordYamoshi/Luma-releases/releases"><img alt="Downloads" src="assets/badges/downloads.svg"></a>
-    <a href="https://github.com/LordYamoshi/Luma-releases/releases/tag/v1.0.0-EA-RC1"><img alt="Patch notes" src="assets/badges/patch-notes.svg"></a>
+    <!-- release-versions:start -->
+    <a href="https://github.com/LordYamoshi/Luma-releases/releases"><img alt="Stable: N/A" src="assets/badges/stable.svg"></a>
+    <a href="https://github.com/LordYamoshi/Luma-releases/releases/tag/v1.0.0-EA-RC1"><img alt="Early Access: 1.0.0-EA-RC1" src="assets/badges/early-access.svg"></a>
+    <!-- release-versions:end -->
     <a href="https://discord.gg/pSjsdYhJRv"><img alt="Luma Discord member count" src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fdiscord.com%2Fapi%2Fv10%2Finvites%2FpSjsdYhJRv%3Fwith_counts%3Dtrue&amp;query=%24.approximate_member_count&amp;label=Discord&amp;suffix=%20members&amp;color=5865F2&amp;logo=discord&amp;logoColor=white"></a>
     <a href="https://github.com/LordYamoshi/Luma-releases/issues/new"><img alt="Report a bug" src="assets/badges/issues.svg"></a>
     <a href="#getting-started"><img alt="Quick start" src="assets/badges/quick-start.svg"></a>

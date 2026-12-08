@@ -1,0 +1,38 @@
+name: Refresh release version badges
+
+on:
+  release:
+    types: [published, edited, unpublished, deleted, released, prereleased]
+  workflow_dispatch:
+  schedule:
+    - cron: '27 * * * *'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-version-badges
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    if: github.repository == 'LordYamoshi/Luma-releases'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: main
+      - name: Refresh the README from public releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api --paginate --slurp 'repos/LordYamoshi/Luma-releases/releases?per_page=100' | python3 .github/scripts/release-badges.py
+          git add -- README.md assets/badges/stable.svg assets/badges/early-access.svg
+          if git diff --cached --quiet; then
+            echo 'Release badges already match GitHub.'
+            exit 0
+          fi
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Refresh release version badges'
+          git push origin HEAD:refs/heads/main
