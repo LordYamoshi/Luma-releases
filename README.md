@@ -23,9 +23,7 @@ Hey, I’m Yamo. I’m building Luma because I want starting a game on my PC to 
 
 Luma runs on Windows and Linux. It brings the games you already have together in one place. You’ll need to supply your own games and, if you use them, emulators.
 
-## Early Access
-
-[Luma Early Access 1.0.0-RC-1](https://github.com/LordYamoshi/Luma-releases/releases/tag/v1.0.0-EA-RC1) is out for Windows and Linux x64. This is a release candidate, not a Stable build. The release page has the patch notes and installation warnings.
+## Downloads
 
 | Platform | Download |
 | --- | --- |
