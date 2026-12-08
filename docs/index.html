@@ -79,8 +79,27 @@ header{background:#0b0e0ef0}nav{min-height:84px}.brand{letter-spacing:.24em;font
 .preview-colours .swatch::before{content:"";width:20px;height:20px;border-radius:50%;background:var(--swatch);outline:1px solid #ffffff50}
 .preview-colours .swatch[aria-pressed=true]::before{outline:2px solid var(--text);outline-offset:3px}
 .hero .primary,.hero h1 span{transition:background-color .2s,color .2s}
-.hero-screenshot img{transition:opacity .16s ease}
-@media(prefers-reduced-motion:reduce){.hero .primary,.hero h1 span,.hero-screenshot img,.hero::before{transition:none}}
+/* Let the light move around the app, not through the app UI. */
+.hero::after{content:"";position:absolute;inset:-10% -14% -13% 13%;z-index:-1;pointer-events:none;
+ background:radial-gradient(ellipse at 68% 47%,rgba(var(--glow),.30),transparent 51%),
+ radial-gradient(ellipse at 83% 72%,rgba(var(--glow),.13),transparent 46%);
+ opacity:.66;transform:translate(1%,1%) rotate(-7deg);transform-origin:70% 53%}
+.hero-screenshot a{position:relative}
+.hero-screenshot .preview-leaving{position:absolute;inset:0;pointer-events:none}
+.preview-buttons span{transition:background-color .2s,border-color .2s,color .2s}
+@media(prefers-reduced-motion:no-preference){
+ .hero::after{animation:aurora-settle 4.8s cubic-bezier(.22,.6,.25,1) both}
+ .app-preview{animation:preview-arrival .54s cubic-bezier(.2,.7,.2,1) both}
+}
+@keyframes aurora-settle{
+ from{opacity:.23;transform:translate(-5%,3%) rotate(-13deg)}
+ 46%{opacity:.84}
+ to{opacity:.66;transform:translate(1%,1%) rotate(-7deg)}
+}
+@keyframes preview-arrival{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){
+ .hero .primary,.hero h1 span,.hero::before,.preview-buttons span{transition:none}
+}
 </style>
 </head>
 <body>
@@ -128,6 +147,12 @@ const views={
  atlas:readView(document.querySelector('[data-feature="atlas"] figure')),
  "atlas-shelf":readView(document.querySelector('[data-feature="atlas-shelf"] figure')),
 };
+const reduceMotion=matchMedia("(prefers-reduced-motion: reduce)");
+reduceMotion.addEventListener("change",()=>{
+ if(!reduceMotion.matches)return;
+ heroLink.querySelector(".preview-leaving")?.remove();
+ heroImage.getAnimations().forEach(animation=>animation.cancel());
+});
 let viewRevision=0;
 viewControls.addEventListener("change",async event=>{
  const view=views[event.target.value];
@@ -143,14 +168,25 @@ viewControls.addEventListener("change",async event=>{
   return;
  }
  if(revision!==viewRevision)return;
+ const previousSource=heroImage.currentSrc||heroImage.src;
+ heroLink.querySelector(".preview-leaving")?.remove();
+ heroImage.getAnimations().forEach(animation=>animation.cancel());
  heroLink.href=view.src;
  heroLink.setAttribute("aria-label","View "+view.caption+" screenshot at full size");
  heroImage.alt=view.alt;
  heroImage.src=view.src;
  heroCaption.textContent=view.caption;
- if(!matchMedia("(prefers-reduced-motion: reduce)").matches){
-  heroImage.getAnimations().forEach(animation=>animation.cancel());
-  heroImage.animate([{opacity:.55},{opacity:1}],{duration:160,easing:"ease-out"});
+ if(!reduceMotion.matches){
+  const leaving=heroImage.cloneNode(false);
+  leaving.src=previousSource;
+  leaving.alt="";
+  leaving.setAttribute("aria-hidden","true");
+  leaving.classList.add("preview-leaving");
+  heroLink.append(leaving);
+  leaving.animate([{opacity:1,transform:"translateX(0)"},{opacity:0,transform:"translateX(-4px)"}],
+   {duration:280,easing:"ease-in-out"}).finished.then(()=>leaving.remove(),()=>leaving.remove());
+  heroImage.animate([{transform:"translateX(4px)"},{transform:"translateX(0)"}],
+   {duration:280,easing:"cubic-bezier(.2,.7,.2,1)"});
  }
 });
 viewControls.hidden=false;
