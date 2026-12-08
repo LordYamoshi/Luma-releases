@@ -18,21 +18,49 @@ header{position:sticky;top:0;z-index:10;background:rgba(8,9,10,.88);backdrop-fil
 @media(max-width:850px){.hero-inner{grid-template-columns:1fr;padding:75px 0 40px}.hero{min-height:0}.hero-art{max-width:420px;width:100%;margin:auto}.section{padding:70px 0}.section-head{display:block}.section-head p{margin-top:16px}.statement .wrap,.community{grid-template-columns:1fr;gap:24px}.nav-links{gap:15px}.nav-links a:nth-child(3){display:none}}
 @media(max-width:560px){.wrap{width:calc(100% - 36px)}nav{min-height:64px;gap:12px}.nav-links{display:flex;order:3;flex:0 0 100%;justify-content:space-between;padding-bottom:10px;font-size:.8rem}.nav-links a:nth-child(3){display:inline}nav{flex-wrap:wrap;padding-top:10px}.brand{font-size:1.15rem}.hero h1{font-size:clamp(3.1rem,12vw,4.7rem)}.hero-inner{padding-top:55px}.features,.download-grid{grid-template-columns:1fr}.feature{padding:24px;min-height:270px}.section{padding:60px 0}.hero-actions{gap:8px}.button{padding:12px 16px}.release-entry{grid-template-columns:1fr;gap:6px}.hero-art{max-width:330px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+:root{--accent:#79dfb1;--bg:#0b0e0e;--surface:#121817;--text:#f4f1e7;--muted:#a9b5b1;--wrap:1220px}
+header{background:#0b0e0ef0}nav{min-height:84px}.brand{letter-spacing:.24em;font-weight:700}
+.nav-cta,.button{border-radius:3px}.primary{background:var(--text);color:#101714}.primary:hover{background:var(--accent)}
+.hero{min-height:660px}.hero::before{background:radial-gradient(ellipse at 82% 50%,rgba(var(--glow),.19),transparent 46%),linear-gradient(115deg,#0b0e0e 35%,#111d1b)}
+.hero-inner{grid-template-columns:1.15fr .85fr;gap:40px;padding:110px 0}
+.hero h1{font-size:clamp(4rem,8vw,8rem);letter-spacing:-.085em;font-weight:620;line-height:.91;margin:30px 0}
+.hero h1 span{display:inline;color:var(--text)}.hero-copy{max-width:460px;font-size:1.08rem;line-height:1.8}
+.hero-art{max-width:510px;margin:auto}.hero-art .central-star{animation:none}.hero-art svg{transform:rotate(-8deg)}
+.hero .eyebrow{display:flex;align-items:center;gap:12px;letter-spacing:.12em}.hero .eyebrow::before{content:"";width:28px;height:1px;background:var(--accent)}
+.hero-actions{margin-top:34px}.platforms{margin-top:22px;letter-spacing:.05em}
+.section{padding:105px 0}.section-head h2{font-weight:550;letter-spacing:-.065em}.section-head{margin-bottom:52px}
+.features{display:block;background:transparent;border:0;border-top:1px solid var(--line)}
+.feature{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:center;gap:55px;min-height:220px;padding:32px 0;border-bottom:1px solid var(--line);background:transparent}
+.feature:nth-child(even) .feature-visual{order:2}.feature:nth-child(even)>div:last-child{order:1}
+.feature-visual{height:220px;margin:0;background:radial-gradient(ellipse at 50% 90%,rgba(var(--glow),.15),transparent 70%),#101615}
+.feature h3{font-size:clamp(2rem,4vw,3.8rem);font-weight:530;letter-spacing:-.065em;margin:10px 0 16px}
+.feature p{max-width:490px;line-height:1.7}.feature-index{font-size:.76rem;color:var(--accent)}
+.orbit-tiles{transform:rotate(-4deg) scale(1.45)}.library-grid{transform:rotate(-4deg) scale(1.45)}.guide-visual{transform:scale(1.35);box-shadow:14px 14px 0 #202b26}
+.aurora-orb{width:230px;height:110px;filter:blur(20px)}
+.palette-intro{font-size:.84rem;margin-top:18px}.palette{margin-top:10px}.swatch{width:30px;height:30px}
+.feature-extra{display:block;min-height:0;padding:28px 0}.feature-extra h3{font-size:1.8rem}.feature-extra p{max-width:780px}
+.statement{background:#121c18;padding:90px 0}.statement h2{font-weight:530;letter-spacing:-.06em}.statement p{line-height:1.85}
+.download-grid{gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.download-card{background:transparent;border:0;border-radius:0;padding:32px 36px 32px 0}.download-card+ .download-card{border-left:1px solid var(--line);padding-left:36px}
+.community h2{font-weight:530}.community-links a{font-weight:500}.release-entry{padding:27px 0}
+@media(max-width:850px){.hero-inner{grid-template-columns:1fr;padding:68px 0 28px;gap:15px}.hero-art{max-width:390px}.hero h1{font-size:clamp(4rem,12vw,6.6rem)}.feature{gap:25px}.feature-visual{height:175px}.orbit-tiles,.library-grid{transform:rotate(-4deg) scale(1.1)}.section{padding:70px 0}}
+@media(max-width:560px){nav{min-height:64px}.hero h1{font-size:clamp(3.2rem,12vw,4.7rem)}.hero{min-height:0}.hero-art{max-width:310px}.feature{display:flex;flex-direction:column;align-items:stretch;gap:20px;padding:24px 0}.feature:nth-child(even) .feature-visual,.feature:nth-child(even)>div:last-child{order:initial}.feature-visual{height:155px}.feature-extra{display:block}.download-card,.download-card+ .download-card{padding:25px 0;border-left:0}.download-card+ .download-card{border-top:1px solid var(--line)}.section{padding:58px 0}.statement{padding:55px 0}}
+
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header><nav class="wrap" aria-label="Main navigation"><a href="#" class="brand" aria-label="Luma home"><svg class="star" viewBox="0 0 64 64" aria-hidden="true"><path fill="currentColor" d="M32 2Q35 29 62 32Q35 35 32 62Q29 35 2 32Q29 29 32 2Z"/></svg>LUMA</a><div class="nav-links"><a href="#explore">Explore</a><a href="#patch-notes">Patch notes</a><a href="#community">Community</a></div><a class="button nav-cta" href="#download">Get Luma <span aria-hidden="true">↗</span></a></nav></header>
 <main id="main">
-<section class="hero"><div class="starfield" aria-hidden="true"></div><div class="wrap hero-inner"><div><div class="eyebrow">A home for your games</div><h1>Your gaming life,<span>at home.</span></h1><p class="hero-copy">Pick up your controller, find something to play, and make your PC feel a little more like your own console.</p><div class="hero-actions"><a class="button primary" href="#download">Enter Luma <span aria-hidden="true">→</span></a><a class="button" href="#explore">Explore Luma</a></div><div class="platforms">Windows &amp; Linux · Early Access</div></div>
+<section class="hero"><div class="starfield" aria-hidden="true"></div><div class="wrap hero-inner"><div><div class="eyebrow">Luma / Early Access</div><h1>Your games.<br>Your <span>home.</span></h1><p class="hero-copy">I wanted my PC to feel like turning on a console. Pick up a controller, find a game, and play. That's why I'm building Luma.</p><div class="hero-actions"><a class="button primary" href="#download">Enter Luma <span aria-hidden="true">→</span></a><a class="button" href="#explore">Explore Luma</a></div><div class="platforms">Windows &amp; Linux · Early Access</div></div>
 <div class="hero-art" aria-hidden="true"><svg viewBox="0 0 500 500"><defs><radialGradient id="halo"><stop stop-color="var(--accent)" stop-opacity=".23"/><stop offset="1" stop-color="var(--accent)" stop-opacity="0"/></radialGradient><linearGradient id="shine" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#f7f2e8"/><stop offset=".55" stop-color="var(--accent)"/><stop offset="1" stop-color="var(--accent)" stop-opacity=".45"/></linearGradient></defs><circle cx="250" cy="250" r="220" fill="url(#halo)"/><g fill="none" stroke="var(--accent)"><circle cx="250" cy="250" r="204" opacity=".13"/><circle cx="250" cy="250" r="163" opacity=".22"/><circle cx="250" cy="250" r="107" opacity=".12"/><ellipse cx="250" cy="250" rx="237" ry="95" transform="rotate(-27 250 250)" opacity=".38"/><ellipse cx="250" cy="250" rx="230" ry="120" transform="rotate(49 250 250)" opacity=".18"/><g class="orbital"><circle cx="250" cy="46" r="3" fill="var(--accent)" stroke="none"/><circle cx="413" cy="250" r="5" fill="var(--accent)" stroke="none"/><path d="M250 87l0 16M87 250l16 0M250 397v16" opacity=".7"/></g><path d="M85 120l42 35m245 189 42 39M111 378l48-41M380 102l-38 50" opacity=".26"/></g><g class="central-star"><path fill="url(#shine)" d="M250 116Q263 236 384 250Q263 264 250 384Q237 264 116 250Q237 236 250 116Z"/></g><circle cx="127" cy="155" r="3" fill="var(--accent)"/><circle cx="372" cy="344" r="3" fill="var(--accent)"/><circle cx="159" cy="337" r="2" fill="var(--accent)"/></svg></div></div></section>
-<section class="section" id="explore"><div class="wrap"><div class="section-head"><div><div class="eyebrow">Inside Luma</div><h2>Make it yours.</h2></div><p>From the games you return to every day to the ones you haven't discovered in your own library yet.</p></div><div class="features">
-<article class="feature"><div class="feature-visual" aria-hidden="true"><div class="orbit-tiles"><i class="tile"></i><i class="tile"></i><i class="tile"></i><i class="tile"></i></div></div><div><span class="feature-index">01 / HOME</span><h3>Orbit</h3><p>Keep your favourites close. Arrange your home, build pages and organize games into folders.</p></div></article>
-<article class="feature"><div class="feature-visual" aria-hidden="true"><div class="library-grid"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div><span class="feature-index">02 / LIBRARY</span><h3>Atlas</h3><p>Browse the games you already own in one place, from Steam to your own added games and supported emulated titles.</p></div></article>
-<article class="feature"><div class="feature-visual" aria-hidden="true"><div class="aurora-orb"></div></div><div><span class="feature-index">03 / PERSONALIZATION</span><h3>Aurora</h3><p>Set the mood with a colour that feels like you. Try one below to change this site's Aurora.</p><div class="palette" role="group" aria-label="Website Aurora colour"><button class="swatch" style="--swatch:#79dfb1" data-color="#79dfb1" data-glow="48,173,120" data-name="Emerald" aria-label="Emerald" aria-pressed="true"></button><button class="swatch" style="--swatch:#b3a9ff" data-color="#b3a9ff" data-glow="150,140,230" data-name="Violet" aria-label="Violet" aria-pressed="false"></button><button class="swatch" style="--swatch:#79dcd3" data-color="#79dcd3" data-glow="82,194,184" data-name="Teal" aria-label="Teal" aria-pressed="false"></button><button class="swatch" style="--swatch:#f2bf75" data-color="#f2bf75" data-glow="227,162,75" data-name="Amber" aria-label="Amber" aria-pressed="false"></button><button class="swatch" style="--swatch:#90c3fa" data-color="#90c3fa" data-glow="92,155,223" data-name="Blue" aria-label="Blue" aria-pressed="false"></button></div><p class="palette-label" id="palette-label" aria-live="polite">Emerald</p></div></article>
-<article class="feature"><div class="feature-visual" aria-hidden="true"><div class="guide-visual"><i></i><i></i><i></i><i></i></div></div><div><span class="feature-index">04 / IN-SESSION</span><h3>Guide</h3><p>Access supported session actions without leaving the flow of your game.</p></div></article>
-</div><p class="note">Feature illustrations are abstract representations, not screenshots of the app.</p></div></section>
-<section class="statement section"><div class="wrap"><h2>Less desktop.<br>More play.</h2><p>Luma is built around the simple idea that playing on a PC should feel as natural as turning on a console. Your controller comes first. Your games stay yours. And your home is whatever you make of it.</p></div></section>
+<section class="section" id="explore"><div class="wrap"><div class="section-head"><div><div class="eyebrow">Inside Luma</div><h2>A place for everything.</h2></div><p>Home, library and the little details that make a console feel like yours.</p></div><div class="features" id="feature-list">
+<article class="feature" data-feature="orbit"><div class="feature-visual" aria-hidden="true"><div class="orbit-tiles"><i class="tile"></i><i class="tile"></i><i class="tile"></i><i class="tile"></i></div></div><div><span class="feature-index">01 / HOME</span><h3>Orbit</h3><p>Keep your favourites close. Arrange your home, build pages and organize games into folders.</p></div></article>
+<article class="feature" data-feature="atlas"><div class="feature-visual" aria-hidden="true"><div class="library-grid"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div><span class="feature-index">02 / LIBRARY</span><h3>Atlas</h3><p>Browse the games you already own in one place, from Steam to your own added games and supported emulated titles.</p></div></article>
+<article class="feature" data-feature="aurora"><div class="feature-visual" aria-hidden="true"><div class="aurora-orb"></div></div><div><span class="feature-index">03 / PERSONALIZATION</span><h3>Aurora</h3><p>Choose an Aurora colour to make Luma feel more like home.</p><p class="palette-intro">Try Aurora on this website.</p><div class="palette" role="group" aria-label="Website Aurora colour"><button class="swatch" style="--swatch:#79dfb1" data-color="#79dfb1" data-glow="48,173,120" data-name="Emerald" aria-label="Emerald" aria-pressed="true"></button><button class="swatch" style="--swatch:#b3a9ff" data-color="#b3a9ff" data-glow="150,140,230" data-name="Violet" aria-label="Violet" aria-pressed="false"></button><button class="swatch" style="--swatch:#79dcd3" data-color="#79dcd3" data-glow="82,194,184" data-name="Teal" aria-label="Teal" aria-pressed="false"></button><button class="swatch" style="--swatch:#f2bf75" data-color="#f2bf75" data-glow="227,162,75" data-name="Amber" aria-label="Amber" aria-pressed="false"></button><button class="swatch" style="--swatch:#90c3fa" data-color="#90c3fa" data-glow="92,155,223" data-name="Blue" aria-label="Blue" aria-pressed="false"></button></div><p class="palette-label" id="palette-label" aria-live="polite">Emerald</p></div></article>
+<article class="feature" data-feature="guide"><div class="feature-visual" aria-hidden="true"><div class="guide-visual"><i></i><i></i><i></i><i></i></div></div><div><span class="feature-index">04 / IN-SESSION</span><h3>Guide</h3><p>Access supported session actions without leaving the flow of your game.</p></div></article>
+</div><p class="note">Feature descriptions follow public Luma releases. Illustrations are symbolic, not app screenshots.</p></div></section>
+<section class="statement section"><div class="wrap"><h2>A small project.<br>A personal idea.</h2><p>I started Luma because I missed the feeling of a console home screen on PC. Not another storefront, just a place for the games I already have. I want that space to feel familiar the moment I pick up my controller.</p></div></section>
 <section class="section" id="download"><div class="wrap"><div class="section-head"><div><div class="eyebrow">Get started</div><h2>Enter Luma.</h2></div><p>Luma is currently in Early Access. Choose your platform and join us as the experience grows.</p></div><div class="version" id="release-version">Early Access · 1.0.0-EA-RC1</div><div class="download-grid" style="margin-top:18px"><article class="download-card"><div class="eyebrow">PC / x64</div><h3>Windows</h3><p>Install Luma using the Windows setup package.</p><a id="windows-download" class="button primary" href="https://github.com/LordYamoshi/Luma-releases/releases/download/v1.0.0-EA-RC1/Luma-early-access-Setup.exe">Download for Windows <span aria-hidden="true">↓</span></a></article><article class="download-card"><div class="eyebrow">PC / x64</div><h3>Linux</h3><p>Use the AppImage for in-app updates, or choose the archive for manual installation.</p><a id="linux-download" class="button primary" href="https://github.com/LordYamoshi/Luma-releases/releases/download/v1.0.0-EA-RC1/Luma-1.0.0-EA-RC1_Linux-x64.AppImage">Download AppImage <span aria-hidden="true">↓</span></a><a id="archive-download" class="text-link download-meta" href="https://github.com/LordYamoshi/Luma-releases/releases/download/v1.0.0-EA-RC1/Linux-Luma-1.0.0-EA-RC1-x64.tar.gz">Alternative: .tar.gz archive</a></article></div><p id="stable-state" class="channel-state">Stable: not yet available.</p><p class="note">Early Access builds may contain bugs; Linux has received less testing than Windows. Luma does not include games or emulators. For installation details, alternative packages and update instructions, visit <a class="text-link" href="https://github.com/LordYamoshi/Luma-releases">Luma Releases</a>.</p></div></section>
 <section class="section" id="patch-notes"><div class="wrap"><div class="section-head"><div><div class="eyebrow">Development</div><h2>What's new.</h2></div><p>Follow Luma's progress through its public release history.</p></div><div class="release-list" id="release-list"><article class="release-entry"><div><h3>Luma Early Access 1.0.0-RC-1</h3><p>Early Access release</p></div><a href="https://github.com/LordYamoshi/Luma-releases/releases/tag/v1.0.0-EA-RC1">Read patch notes →</a></article></div><p class="note" id="release-status" aria-live="polite">Release notes are available on GitHub.</p><a class="text-link" href="https://github.com/LordYamoshi/Luma-releases/releases">View all releases</a></div></section>
 <section class="section" id="community"><div class="wrap community"><div><div class="eyebrow">Built with players</div><h2>Help shape Luma.</h2><p>Luma is an independent project I'm building because I want my PC to feel like a console. Try it, tell me what works and what doesn't, and help shape what comes next.</p><p style="margin-top:18px;color:var(--text)">— Yamo, creator of Luma</p></div><div class="community-links"><a href="https://discord.gg/pSjsdYhJRv">Join the Discord <span aria-hidden="true">↗</span></a><a href="https://github.com/LordYamoshi/Luma-releases/issues/new">Report an issue <span aria-hidden="true">↗</span></a><a href="https://github.com/LordYamoshi/Luma-releases">Visit Luma Releases <span aria-hidden="true">↗</span></a></div></div></section>
@@ -54,6 +82,60 @@ function updateDownload(release,id,match){
  if(asset){link.href=asset.browser_download_url;link.hidden=false;}
  else{link.hidden=true;}
 }
+
+const featureLabels={orbit:"Orbit",atlas:"Atlas",aurora:"Aurora",guide:"Guide","case-studio":"Case Studio & Game Info"};
+const plainFeatureText=value=>value.replace(/\*\*/g,"").replace(/\x60/g,"").trim();
+function readFeatureUpdates(body){
+ const updates=new Map();
+ if(typeof body!=="string")return updates;
+ const manifest=body.match(/<!--\s*luma-features\s*\n([\s\S]*?)-->/i);
+ if(manifest){
+  try{
+   const obj=JSON.parse(manifest[1]);
+   if(Array.isArray(obj.features))for(const item of obj.features){
+    if(item&&typeof item.id==="string"&&/^[a-z][a-z0-9-]{0,39}$/.test(item.id)&&typeof item.title==="string"&&item.title.trim()&&item.title.length<=100&&typeof item.description==="string"&&item.description.trim()&&item.description.length<=1200){
+     updates.set(item.id,{id:item.id,title:item.title.trim(),description:item.description.trim()});
+    }
+   }
+  }catch{/* malformed metadata falls back to release prose */}
+ }
+ const put=(id,description)=>{if(!updates.has(id)&&description&&description.length<=1200)updates.set(id,{id,title:featureLabels[id],description});};
+ const lines=body.split(/\r?\n/);let section="";
+ for(const line of lines){
+  const heading=line.match(/^##\s+(.+?)\s*$/);
+  if(heading){section=heading[1].trim().toLowerCase();continue;}
+  if(section==="orbit"&&/^\s*-\s+/.test(line)&&!updates.has("orbit")){
+   put("orbit",plainFeatureText(line.replace(/^\s*-\s+/,"")));
+  }
+  if(section!=="also in luma")continue;
+  const bullet=line.match(/^\s*-\s+\*\*(.+?):\*\*\s*(.+)$/);
+  if(!bullet)continue;
+  const label=bullet[1].toLowerCase(),description=plainFeatureText(bullet[2]);
+  if(label==="atlas")put("atlas",description);
+  else if(label==="case studio and game info")put("case-studio",description);
+  else if(label==="beacon, quick access, and guide")put("guide",description);
+  else if(label==="make it yours"||label==="aurora")put("aurora",description);
+ }
+ return updates;
+}
+function syncFeatures(releases){
+ const merged=new Map();
+ for(const release of [...releases].reverse()){
+  for(const [id,feature] of readFeatureUpdates(release.body))merged.set(id,feature);
+ }
+ const list=document.getElementById("feature-list");
+ for(const [id,feature] of merged){
+  let article=[...list.querySelectorAll("[data-feature]")].find(node=>node.dataset.feature===id);
+  if(!article){
+   article=document.createElement("article");article.className="feature feature-extra";article.dataset.feature=id;
+   const index=document.createElement("span");index.className="feature-index";index.textContent="ALSO IN LUMA";
+   const title=document.createElement("h3");const description=document.createElement("p");article.append(index,title,description);list.append(article);
+  }
+  article.querySelector("h3").textContent=feature.title;
+  article.querySelector("p").textContent=feature.description;
+ }
+}
+
 async function loadReleases(){
  try{
   const response=await fetch(api,{headers:{Accept:"application/vnd.github+json"}});
@@ -62,6 +144,7 @@ async function loadReleases(){
   if(!Array.isArray(data))throw new Error("Unexpected release response");
   const releases=data.filter(r=>!r.draft&&safeLink(r.html_url,"releases/tag/")&&Array.isArray(r.assets));
   releases.sort((a,b)=>new Date(b.published_at)-new Date(a.published_at));
+  syncFeatures(releases);
   const preview=releases.find(r=>r.prerelease);
   const stable=releases.find(r=>!r.prerelease);
   if(preview){
