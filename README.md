@@ -9,38 +9,37 @@
   </p>
 </div>
 
-## About Luma
 
-Luma is a game launcher for Windows and Linux. I’m building it so you can pick up a controller, get to your games, and make the home screen feel like yours.
+## Why I’m building Luma
 
-- **Orbit** is your home screen. Pin your favourites and organise them into pages and folders.
-- **Atlas** is your library. Browse the games you’ve added and launch them from one place.
-- **Aurora** sets the mood. Pick a colour and carry it across Luma.
+Hey, I’m Yamo. I’m building Luma because I want starting a game on my PC to feel like turning on a console. I want to pick up a controller, see the games I care about, and start playing without reaching for the mouse.
 
-Luma is a launcher, not an emulator. Bring your own games and emulators.
+**Orbit** is where I’d put the games I come back to. You can pin your favourites, give them a page of their own, or group them into folders. **Atlas** is where you go when you’re in the mood for something else and want to browse your whole library. Pick an **Aurora** colour if you want to make the home screen feel more like yours.
 
-## Install & updates
+Luma runs on Windows and Linux. It brings the games you already have together in one place. You’ll need to supply your own games and, if you use them, emulators.
+
+## Early Access
 
 > [!NOTE]
-> The next build is **Luma Early Access 1.0.0-RC-1** (`1.0.0-EA-RC1`), planned for Windows and Linux x64. Downloads aren’t public yet, and there’s no Stable release. When the build goes live, the files and patch notes will be on the [Releases page](https://github.com/LordYamoshi/Luma-releases/releases).
+> I’m preparing **Luma Early Access 1.0.0-RC-1** (`1.0.0-EA-RC1`) for Windows and Linux x64. There are no public downloads or Stable builds yet. When RC1 is ready, I’ll put the builds and patch notes on the [Releases page](https://github.com/LordYamoshi/Luma-releases/releases).
 
 ### Which file should I grab?
 
 | Platform | Download when available |
 | --- | --- |
-| Windows x64 | The setup `.exe`. You don’t need to download the `.nupkg`; Luma uses it for updates. |
-| Linux x64 | The `.AppImage` for in-app updates, or the `.tar.gz` for manual installs and updates. |
+| Windows x64 | Use the setup `.exe`. You can leave the `.nupkg` alone; Luma uses that for updates. |
+| Linux x64 | Use the `.AppImage` if you want in-app updates, or the `.tar.gz` if you prefer to install and update manually. |
 
-If you’re coming from an older Preview RC build, download the new build manually once. After that, Luma can download Early Access updates for the Windows installer and Linux AppImage. You still choose when to install them.
+If you’re already on a Preview RC build, install the new one manually once. After that, the Windows installation and Linux AppImage can download Early Access updates through Luma. You choose when to install them.
 
-## Quick start
+## Getting started
 
-1. Open Luma and pick an Aurora colour, or skip setup and go straight to Home.
-2. Add a game source and browse what you’ve added in Atlas.
-3. Put a favourite on Orbit and try launching it with your controller. Keyboard and mouse work too.
+On first launch, pick a colour or skip straight to Home. Add a game source, open Atlas, and pin something you’d want to play again on Orbit. Try launching it with your controller. Keyboard and mouse work too.
 
 ## Feedback
 
-This repository is for Luma downloads, patch notes, and feedback.
+Most of my testing has been on Windows, so you might run into more bugs on Linux. If you hit one on either platform, [open an issue](https://github.com/LordYamoshi/Luma-releases/issues/new) and tell me what you were trying to do and what happened. Include your Luma version, your Windows version or Linux distro, and your controller model if it was involved. That helps me figure out where to look.
 
-If something doesn’t work, [open an issue](https://github.com/LordYamoshi/Luma-releases/issues/new). Tell me your Luma version, your Windows version or Linux distro, what you were doing, and what happened. Include the controller you used, if any. Most of my testing has been on Windows, so the Linux build may have more bugs.
+Thanks for taking a look at Luma.
+
+**Yamo**
