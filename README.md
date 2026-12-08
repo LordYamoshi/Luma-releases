@@ -9,9 +9,20 @@
   </p>
 </div>
 
-## Early Access
+## About Luma
 
-The next build is **Luma Early Access 1.0.0-RC-1** (`1.0.0-EA-RC1`), planned for Windows and Linux x64. Downloads aren’t public yet, and there’s no Stable release. When the build goes live, the files and patch notes will be on the [Releases page](https://github.com/LordYamoshi/Luma-releases/releases).
+Luma is a game launcher for Windows and Linux. I’m building it so you can pick up a controller, get to your games, and make the home screen feel like yours.
+
+- **Orbit** is your home screen. Pin your favourites and organise them into pages and folders.
+- **Atlas** is your library. Browse the games you’ve added and launch them from one place.
+- **Aurora** sets the mood. Pick a colour and carry it across Luma.
+
+Luma is a launcher, not an emulator. Bring your own games and emulators.
+
+## Install & updates
+
+> [!NOTE]
+> The next build is **Luma Early Access 1.0.0-RC-1** (`1.0.0-EA-RC1`), planned for Windows and Linux x64. Downloads aren’t public yet, and there’s no Stable release. When the build goes live, the files and patch notes will be on the [Releases page](https://github.com/LordYamoshi/Luma-releases/releases).
 
 ### Which file should I grab?
 
@@ -22,12 +33,14 @@ The next build is **Luma Early Access 1.0.0-RC-1** (`1.0.0-EA-RC1`), planned for
 
 If you’re coming from an older Preview RC build, download the new build manually once. After that, Luma can download Early Access updates for the Windows installer and Linux AppImage. You still choose when to install them.
 
-## What to try
+## Quick start
 
-Pick an Aurora colour on first launch, or skip setup and go straight to Home. Add a game source, browse your library with a controller, and launch a game. You can also use a keyboard and mouse.
-
-Luma does not include games, ROMs, or emulators. This repository hosts downloads and patch notes.
+1. Open Luma and pick an Aurora colour, or skip setup and go straight to Home.
+2. Add a game source and browse what you’ve added in Atlas.
+3. Put a favourite on Orbit and try launching it with your controller. Keyboard and mouse work too.
 
 ## Feedback
+
+This repository is for Luma downloads, patch notes, and feedback.
 
 If something doesn’t work, [open an issue](https://github.com/LordYamoshi/Luma-releases/issues/new). Tell me your Luma version, your Windows version or Linux distro, what you were doing, and what happened. Include the controller you used, if any. Most of my testing has been on Windows, so the Linux build may have more bugs.
