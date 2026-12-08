@@ -4,8 +4,9 @@
   <h3>A controller-first home for your PC games</h3>
 
   <p>
-    <a href="https://github.com/LordYamoshi/Luma-releases/releases">Releases &amp; patch notes</a> ·
-    <a href="https://github.com/LordYamoshi/Luma-releases/issues/new">Send feedback</a>
+    <a href="https://github.com/LordYamoshi/Luma-releases/releases"><img alt="Releases and patch notes" src="https://img.shields.io/badge/Releases-Patch_notes-7453C6?style=flat&amp;logo=github&amp;logoColor=white"></a>
+    <a href="https://github.com/LordYamoshi/Luma-releases/issues/new"><img alt="Report a bug on GitHub Issues" src="https://img.shields.io/badge/Issues-Report_a_bug-2867B2?style=flat&amp;logo=github&amp;logoColor=white"></a>
+    <a href="#getting-started"><img alt="Read the quick-start guide" src="https://img.shields.io/badge/Guide-Quick_start-237965?style=flat"></a>
   </p>
 </div>
 
