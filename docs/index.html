@@ -62,6 +62,25 @@ header{background:#0b0e0ef0}nav{min-height:84px}.brand{letter-spacing:.24em;font
 .feature:nth-child(even):not(.feature-extra)>div:last-child{grid-column:1;grid-row:1}
 @media(max-width:850px){.hero .hero-inner{grid-template-columns:1fr;padding-bottom:48px}.hero h1{font-size:clamp(3rem,9vw,5.6rem)}}
 @media(max-width:560px){.hero h1{font-size:clamp(2.6rem,10vw,4.2rem)}.feature .screenshot,.feature:nth-child(even) .screenshot{order:initial}}
+
+.preview-views{border:0;margin:0 0 12px;padding:0;min-width:0}
+.preview-views legend,.preview-colours>span{font:11px/1.5 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.preview-views legend{margin-bottom:8px}
+.preview-buttons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:4px;background:#0b100f;border:1px solid var(--line);border-radius:11px}
+.preview-buttons label{position:relative;cursor:pointer}
+.preview-buttons input{position:absolute;width:1px;height:1px;opacity:0}
+.preview-buttons span{min-height:44px;display:grid;place-items:center;border:1px solid transparent;border-radius:7px;color:var(--muted);font-size:.92rem;font-weight:600}
+.preview-buttons label:hover span{color:var(--text);background:#ffffff0b}
+.preview-buttons input:checked+span{color:var(--accent);border-color:var(--accent);background:rgba(var(--glow),.14)}
+.preview-buttons input:focus-visible+span{outline:2px solid var(--text);outline-offset:2px}
+.preview-colours:not([hidden]){display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;margin-top:8px}
+.preview-colours .palette{margin:0;gap:0}
+.preview-colours .swatch{width:44px;height:44px;padding:0;border:0;background:transparent;box-shadow:none;display:grid;place-items:center}
+.preview-colours .swatch::before{content:"";width:20px;height:20px;border-radius:50%;background:var(--swatch);outline:1px solid #ffffff50}
+.preview-colours .swatch[aria-pressed=true]::before{outline:2px solid var(--text);outline-offset:3px}
+.hero .primary,.hero h1 span{transition:background-color .2s,color .2s}
+.hero-screenshot img{transition:opacity .16s ease}
+@media(prefers-reduced-motion:reduce){.hero .primary,.hero h1 span,.hero-screenshot img,.hero::before{transition:none}}
 </style>
 </head>
 <body>
@@ -69,7 +88,17 @@ header{background:#0b0e0ef0}nav{min-height:84px}.brand{letter-spacing:.24em;font
 <header><nav class="wrap" aria-label="Main navigation"><a href="#" class="brand" aria-label="Luma home"><svg class="star" viewBox="0 0 64 64" aria-hidden="true"><path fill="currentColor" d="M32 2Q35 29 62 32Q35 35 32 62Q29 35 2 32Q29 29 32 2Z"/></svg>LUMA</a><div class="nav-links"><a href="#explore">Explore</a><a href="#patch-notes">Patch notes</a><a href="#community">Community</a></div><a class="button nav-cta" href="#download">Get Luma <span aria-hidden="true">↗</span></a></nav></header>
 <main id="main">
 <section class="hero"><div class="starfield" aria-hidden="true"></div><div class="wrap hero-inner"><div><div class="eyebrow">Luma / Early Access</div><h1>A home for<br>your <span>PC games.</span></h1><p class="hero-copy">Luma brings your games together in a home screen built for controllers. Available for Windows and Linux.</p><div class="hero-actions"><a class="button primary" href="#download">Enter Luma <span aria-hidden="true">→</span></a><a class="button" href="#explore">Explore Luma</a></div><div class="platforms">Windows &amp; Linux · Early Access</div></div>
-<figure class="screenshot hero-screenshot"><a href="assets/screenshots/orbit.webp" aria-label="View Orbit home screenshot at full size"><img src="assets/screenshots/orbit.webp" width="1600" height="900" alt="Luma home with Terraria in focus beside Sonic Mania, Kingdom Hearts, Octopath Traveler II and a Game Night folder" fetchpriority="high"></a><figcaption>Orbit home</figcaption></figure></div></section>
+<div class="app-preview" aria-label="Luma app preview">
+ <fieldset class="preview-views" id="preview-views" hidden><legend>Explore the app</legend>
+  <div class="preview-buttons">
+   <label><input type="radio" name="app-view" value="orbit" aria-controls="app-preview-screen" checked><span>Orbit</span></label>
+   <label><input type="radio" name="app-view" value="atlas" aria-controls="app-preview-screen"><span>Atlas</span></label>
+   <label><input type="radio" name="app-view" value="atlas-shelf" aria-controls="app-preview-screen"><span>Shelf</span></label>
+  </div>
+ </fieldset>
+ <figure class="screenshot hero-screenshot" id="app-preview-screen"><a href="assets/screenshots/orbit.webp" aria-label="View Orbit home screenshot at full size"><img src="assets/screenshots/orbit.webp" width="1600" height="900" alt="Luma home with Terraria in focus beside Sonic Mania, Kingdom Hearts, Octopath Traveler II and a Game Night folder" fetchpriority="high"></a><figcaption aria-live="polite">Orbit home</figcaption></figure>
+ <div class="preview-colours" id="preview-colours" hidden><span>Website accent</span><div id="preview-palette"></div></div>
+</div></div></section>
 <section class="section" id="explore"><div class="wrap"><div class="section-head"><div><div class="eyebrow">Features</div><h2>Inside Luma</h2></div><p>Organise your home screen, browse your library and customise how Luma looks.</p></div><div class="features" id="feature-list">
 <article class="feature" data-feature="orbit"><figure class="screenshot feature-visual"><a href="assets/screenshots/orbit-folder.webp" aria-label="View Orbit folder screenshot at full size"><img src="assets/screenshots/orbit-folder.webp" width="1600" height="900" alt="The Game Night folder open in Orbit, with four games arranged in a row" loading="lazy" decoding="async"></a><figcaption>Orbit folder</figcaption></figure><div><span class="feature-index">01 / HOME</span><h3>Orbit</h3><p>Arrange your games into pages and folders. Keep the ones you play most on your home screen.</p></div></article>
 <article class="feature" data-feature="atlas"><figure class="screenshot feature-visual"><a href="assets/screenshots/atlas.webp" aria-label="View Atlas library screenshot at full size"><img src="assets/screenshots/atlas.webp" width="1600" height="900" alt="Atlas grid with game covers, search and a source filter" loading="lazy" decoding="async"></a><figcaption>Atlas library</figcaption></figure><div><span class="feature-index">02 / LIBRARY</span><h3>Atlas</h3><p>Browse the games you already own in one place, from Steam to your own added games and supported emulated titles.</p></div></article>
@@ -84,10 +113,57 @@ header{background:#0b0e0ef0}nav{min-height:84px}.brand{letter-spacing:.24em;font
 </main><footer><div class="wrap footer-inner"><a class="brand" href="#" aria-label="Back to Luma home"><svg class="star" viewBox="0 0 64 64" aria-hidden="true"><path fill="currentColor" d="M32 2Q35 29 62 32Q35 35 32 62Q29 35 2 32Q29 29 32 2Z"/></svg>LUMA</a><p class="footer-copy">An independent gaming project. Games and platform names belong to their respective owners.</p><a href="#main">Back to top ↑</a></div></footer>
 <script>
 "use strict";
-document.querySelectorAll(".swatch").forEach(button=>button.addEventListener("click",()=>{
+const heroScreen=document.getElementById("app-preview-screen");
+const heroImage=heroScreen.querySelector("img");
+const heroLink=heroScreen.querySelector("a");
+const heroCaption=heroScreen.querySelector("figcaption");
+const viewControls=document.getElementById("preview-views");
+const readView=figure=>({
+ src:figure.querySelector("img").getAttribute("src"),
+ alt:figure.querySelector("img").alt,
+ caption:figure.querySelector("figcaption").textContent,
+});
+const views={
+ orbit:readView(heroScreen),
+ atlas:readView(document.querySelector('[data-feature="atlas"] figure')),
+ "atlas-shelf":readView(document.querySelector('[data-feature="atlas-shelf"] figure')),
+};
+let viewRevision=0;
+viewControls.addEventListener("change",async event=>{
+ const view=views[event.target.value];
+ if(!view)return;
+ const revision=++viewRevision;
+ const next=new Image();
+ next.src=view.src;
+ try{await next.decode();}catch{
+  if(revision===viewRevision){
+   const current=Object.keys(views).find(key=>views[key].src===heroImage.getAttribute("src"));
+   viewControls.querySelector('input[value="'+current+'"]').checked=true;
+  }
+  return;
+ }
+ if(revision!==viewRevision)return;
+ heroLink.href=view.src;
+ heroLink.setAttribute("aria-label","View "+view.caption+" screenshot at full size");
+ heroImage.alt=view.alt;
+ heroImage.src=view.src;
+ heroCaption.textContent=view.caption;
+ if(!matchMedia("(prefers-reduced-motion: reduce)").matches){
+  heroImage.getAnimations().forEach(animation=>animation.cancel());
+  heroImage.animate([{opacity:.55},{opacity:1}],{duration:160,easing:"ease-out"});
+ }
+});
+viewControls.hidden=false;
+
+const featurePalette=document.querySelector('[data-feature="aurora"] .palette');
+const previewPalette=featurePalette.cloneNode(true);
+document.getElementById("preview-palette").replaceWith(previewPalette);
+document.getElementById("preview-colours").hidden=false;
+const swatches=document.querySelectorAll(".swatch");
+swatches.forEach(button=>button.addEventListener("click",()=>{
  document.documentElement.style.setProperty("--accent",button.dataset.color);
  document.documentElement.style.setProperty("--glow",button.dataset.glow);
- document.querySelectorAll(".swatch").forEach(b=>b.setAttribute("aria-pressed",String(b===button)));
+ swatches.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.name===button.dataset.name)));
  document.getElementById("palette-label").textContent=button.dataset.name;
 }));
 const api="https://api.github.com/repos/LordYamoshi/Luma-releases/releases?per_page=30";
