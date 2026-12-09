@@ -1,12 +1,12 @@
-name: Announce published Luma releases
+name: Repost RC1 then RC2 to Release Beacon (one-off)
 on:
-  release:
-    types: [published]
+  push:
+    branches: [ops/rc1-then-rc2-with-banners-c0049b0]
 permissions:
   contents: read
 jobs:
-  announce:
-    if: github.repository == 'LordYamoshi/Luma-releases' && !github.event.release.draft
+  repost:
+    if: github.repository == 'LordYamoshi/Luma-releases' && github.ref == 'refs/heads/ops/rc1-then-rc2-with-banners-c0049b0' && github.run_attempt == 1
     runs-on: ubuntu-latest
     timeout-minutes: 2
     steps:
@@ -14,7 +14,38 @@ jobs:
         with:
           ref: ${{ github.workflow_sha }}
           persist-credentials: false
-      - name: Post to Release Beacon
+      - name: Fetch and verify both public releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          fetch_event() {
+            local rc="$1" id="$2" tag="v1.0.0-EA-RC$1"
+            gh api "repos/LordYamoshi/Luma-releases/releases/tags/$tag" |
+              jq -e --arg tag "$tag" --argjson id "$id" '
+                select(.id == $id and .tag_name == $tag and .prerelease and (.draft | not) and .published_at) |
+                {"action":"published","repository":{"full_name":"LordYamoshi/Luma-releases"},"release":.}' > "$RUNNER_TEMP/rc$rc-event.json"
+          }
+          fetch_event 1 472941816
+          fetch_event 2 475132664
+          python3 - <<'PY'
+          import json, os, pathlib, runpy
+          script = runpy.run_path(".github/scripts/discord-release-beacon.py")
+          for rc in (1, 2):
+              data = json.loads((pathlib.Path(os.environ["RUNNER_TEMP"]) / f"rc{rc}-event.json").read_text())
+              payload = script["build_payload"](data["release"])
+              cover = (payload or {}).get("embeds", [{}])[0].get("image", {}).get("url", "")
+              if not cover.endswith({1: "/orbit.webp", 2: "/guide.webp"}[rc]):
+                  raise SystemExit(f"RC{rc} does not have the expected banner; nothing sent.")
+              if not payload or len(payload["embeds"][0]["fields"][0]["value"].splitlines()) < 3:
+                  raise SystemExit(f"RC{rc} is missing the expected direct downloads.")
+          PY
+      - name: Repost RC1 then RC2
         env:
           DISCORD_WEBHOOK: ${{ secrets.LUMA_RELEASE_BEACON_WEBHOOK }}
-        run: python3 .github/scripts/discord-release-beacon.py
+        run: |
+          set -euo pipefail
+          for rc in 1 2; do
+            echo "Posting RC$rc"
+            GITHUB_EVENT_PATH="$RUNNER_TEMP/rc$rc-event.json" python3 .github/scripts/discord-release-beacon.py
+          done
