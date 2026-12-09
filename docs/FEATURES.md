@@ -18,6 +18,6 @@ For reliable website copy, add a complete feature catalog (recommended) or a par
 -->
 ```
 
-Use a stable ID for an existing feature. A new ID adds a new text feature section. Descriptions are plain text. Publish a full catalog periodically (ideally on every release) to avoid losing older updates when they fall outside the 30-release window. The site also recognizes the current RC1 release-note format as a fallback. Only describe shipped functionality, not planned features.
+Use a stable ID for an existing feature. A new ID adds a new text feature section. Descriptions are plain text. Describe what people can do with each feature, not what changed in a release. Case Studio, Game Info and Guide use copy maintained alongside their screenshots. Publish a full catalog periodically (ideally on every release) to avoid losing older updates when they fall outside the 30-release window. The site also recognizes the current RC1 release-note format as a fallback. Only describe shipped functionality, not planned features.
 
 The site does not currently support automatic feature deletion or screenshot syncing. If the GitHub request fails, it displays its bundled fallback copy and links. Stable and Early Access descriptions are currently combined; the newest published update wins.
