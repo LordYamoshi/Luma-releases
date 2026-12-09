@@ -240,8 +240,18 @@ def main():
         opener = urllib.request.build_opener(NoRedirect())
         opener.addheaders = [("User-Agent", f"DiscordBot (https://github.com/{REPO}, 1.0)")]
         with opener.open(request, timeout=15) as result:
-            if not json.load(result).get("id"):
+            message = json.load(result)
+            message_id, channel_id = message.get("id"), message.get("channel_id")
+            if not all(isinstance(value, str) and re.fullmatch(r"[0-9]{16,22}", value)
+                       for value in (message_id, channel_id)):
                 raise SystemExit("Discord did not confirm the post.")
+            print(f"Discord confirmed channel/message: {channel_id}/{message_id}")
+            returned = message.get("embeds", [])
+            expected = payload["embeds"][0]
+            if (not returned or returned[0].get("title") != expected["title"]
+                    or returned[0].get("description") != expected["description"]
+                    or returned[0].get("image", {}).get("url") != expected.get("image", {}).get("url")):
+                raise SystemExit("Discord accepted the message but did not confirm the complete embed; do not retry.")
     except urllib.error.HTTPError as error:
         raise SystemExit(f"Discord rejected the announcement: HTTP {error.code}.") from None
     except (urllib.error.URLError, TimeoutError, ValueError):

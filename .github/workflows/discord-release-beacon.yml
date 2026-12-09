@@ -1,12 +1,12 @@
-name: Announce published Luma releases
+name: Repost RC2 to Release Beacon (one-off)
 on:
-  release:
-    types: [published]
+  push:
+    branches: [ops/rc2-beacon-repost-7a4a11a]
 permissions:
   contents: read
 jobs:
-  announce:
-    if: github.repository == 'LordYamoshi/Luma-releases' && !github.event.release.draft
+  repost:
+    if: github.repository == 'LordYamoshi/Luma-releases' && github.ref == 'refs/heads/ops/rc2-beacon-repost-7a4a11a' && github.run_attempt == 1
     runs-on: ubuntu-latest
     timeout-minutes: 2
     steps:
@@ -14,7 +14,17 @@ jobs:
         with:
           ref: ${{ github.workflow_sha }}
           persist-credentials: false
-      - name: Post to Release Beacon
+      - name: Fetch and verify the existing public RC2 release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api repos/LordYamoshi/Luma-releases/releases/tags/v1.0.0-EA-RC2 |
+            jq -e 'select(.id == 475132664 and .tag_name == "v1.0.0-EA-RC2" and .prerelease and (.draft | not) and .published_at) |
+              {"action":"published","repository":{"full_name":"LordYamoshi/Luma-releases"},"release":.}' > "$RUNNER_TEMP/rc2-event.json"
+      - name: Repost the corrected announcement to Discord
         env:
           DISCORD_WEBHOOK: ${{ secrets.LUMA_RELEASE_BEACON_WEBHOOK }}
-        run: python3 .github/scripts/discord-release-beacon.py
+        run: |
+          set -euo pipefail
+          GITHUB_EVENT_PATH="$RUNNER_TEMP/rc2-event.json" python3 .github/scripts/discord-release-beacon.py
