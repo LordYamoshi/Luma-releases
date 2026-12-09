@@ -6,7 +6,7 @@
   <p>
     <!-- release-versions:start -->
     <a href="https://github.com/LordYamoshi/Luma-releases/releases"><img alt="Stable: N/A" src="assets/badges/stable.svg"></a>
-    <a href="https://github.com/LordYamoshi/Luma-releases/releases/tag/v1.0.0-EA-RC1"><img alt="Early Access: 1.0.0-EA-RC1" src="assets/badges/early-access.svg"></a>
+    <a href="https://github.com/LordYamoshi/Luma-releases/releases/tag/v1.0.0-EA-RC2"><img alt="Early Access: 1.0.0-EA-RC2" src="assets/badges/early-access.svg"></a>
     <!-- release-versions:end -->
     <a href="https://discord.gg/pSjsdYhJRv"><img alt="Luma Discord member count" src="assets/badges/discord.svg"></a>
     <a href="https://github.com/LordYamoshi/Luma-releases/issues/new"><img alt="Report a bug" src="assets/badges/issues.svg"></a>
