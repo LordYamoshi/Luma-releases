@@ -97,6 +97,32 @@ Full changelog
         self.assertNotIn("See above", embed["description"])
         self.assertEqual(len(embed["fields"]), 1)
 
+
+    def test_angle_bracket_images_are_embedded_or_removed_cleanly(self):
+        image = "https://raw.githubusercontent.com/LordYamoshi/Luma-releases/main/guide.webp"
+        body = (
+            f'![Guide](<{image}> "Guide preview")\n\n'
+            '![Outside](<https://example.test/a(b).png>)\n\n'
+            '[![Watch the video](<https://example.test/thumbnail.png>)]'
+            '(https://www.youtube.com/watch?v=abcdefghijk)'
+        )
+        embed = beacon.build_payload(release(body))["embeds"][0]
+        self.assertEqual(embed["image"]["url"], image)
+        self.assertIn("[Watch the video](https://www.youtube.com/watch?v=abcdefghijk)", embed["description"])
+        self.assertNotIn("![", embed["description"])
+        self.assertNotIn("example.test", embed["description"])
+
+    def test_long_alerts_keep_readable_text_and_link_to_the_rest(self):
+        warning = "Back up your profile before installing. " + ("Additional details. " * 90)
+        important = "Keep the old installer.\n" + ("Additional details. " * 90)
+        body = f"> [!WARNING]\n> {warning}\n\n> [!IMPORTANT]\n> " + important.replace("\n", "\n> ")
+        _, warn, note = beacon.build_payload(release(body))["embeds"][0]["fields"]
+        self.assertTrue(warn["value"].startswith("Back up your profile before installing."))
+        self.assertTrue(note["value"].startswith("Keep the old installer."))
+        for field in (warn, note):
+            self.assertIn("Read the full changelog on GitHub", field["value"])
+            self.assertLessEqual(beacon.units(field["value"]), 1024)
+
     def test_no_supported_download_does_not_send(self):
         self.assertIsNone(beacon.build_payload(release("Notes", assets=["updater.nupkg"])))
 

@@ -12,7 +12,10 @@ FENCE = re.compile(r"^ {0,3}([~]{3,}|[`]{3,})(.*)$")
 HEADING = re.compile(r"^ {0,3}#{1,6}\s+(.+?)\s*#*\s*$")
 WRAPPER = re.compile(r"</?(?:details|summary)\b[^>]*>", re.IGNORECASE)
 SUMMARY = re.compile(r"<summary\b[^>]*>.*?</summary\s*>", re.IGNORECASE | re.DOTALL)
-IMAGE = re.compile(r"!\[([^\]\n]*)\]\((https://[^\s)]+)(?:\s+\"[^\"\n]*\")?\)")
+IMAGE = re.compile(
+    r'!\[([^\]\n]*)\]\(\s*(?:<([^<>\n]*)>|([^\s<>()]+))'
+    r"""(?:[ \t]+(?:"[^"\n]*"|'[^'\n]*'))?\s*\)"""
+)
 IMAGE_HOST = re.compile(
     r"https://(?:raw\.githubusercontent\.com/LordYamoshi/Luma-releases/"
     r"[A-Za-z0-9._/-]+\.(?:png|jpe?g|webp|gif)|"
@@ -103,9 +106,10 @@ def clean_notes(markdown):
 
         def image(match):
             nonlocal cover
-            if (cover is None and IMAGE_HOST.fullmatch(match[2])
-                    and not {".", ".."}.intersection(urllib.parse.urlsplit(match[2]).path.split("/"))):
-                cover = match[2]
+            source = match[2] if match[2] is not None else match[3]
+            if (cover is None and IMAGE_HOST.fullmatch(source)
+                    and not {".", ".."}.intersection(urllib.parse.urlsplit(source).path.split("/"))):
+                cover = source
             # Keep descriptive text only when an image is inline with other prose.
             return match[1] if line.strip() != match[0] else ""
 
@@ -128,6 +132,34 @@ def notes_excerpt(lines, limit):
     while kept and (not kept[-1][0].strip() or kept[-1][1] == "heading"):
         kept.pop()
     return "\n".join(line for line, _ in kept).strip()
+
+
+def alert_excerpt(lines, link):
+    full = notes_excerpt(lines, float("inf"))
+    if not full:
+        return link
+    if units(full) <= 1024:
+        return full
+    limit = 1024 - units(link) - units("…\n\n")
+    excerpt = notes_excerpt(lines, limit)
+    if not excerpt:
+        # A long first paragraph still needs a visible warning. Use plain text
+        # for the partial line so we cannot leave a link or emphasis half-open.
+        first = next((line for line, kind in lines if kind == "text" and line.strip()), "")
+        first = re.sub(r"\[([^\]]+)\]\([^)]*\)", r"\1", first)
+        chars, used = [], 0
+        for char in first.strip():
+            escaped = "\\" + char if char in r"\*_~`|[]<>" else char
+            size = units(escaped)
+            if used + size > limit:
+                break
+            chars.append(escaped)
+            used += size
+        excerpt = "".join(chars).rstrip()
+        space = excerpt.rfind(" ")
+        if space > len(excerpt) * 0.8:
+            excerpt = excerpt[:space].rstrip()
+    return f"{excerpt}…\n\n{link}" if excerpt else link
 
 
 def build_payload(release):
@@ -166,8 +198,8 @@ def build_payload(release):
     fields = [{"name": "Downloads", "value": "\n".join(downloads)}]
     for kind, label in (("WARNING", "\u26a0\ufe0f Warning"), ("IMPORTANT", "\u2757 Important")):
         if alerts.get(kind):
-            content = notes_excerpt(clean_notes("\n\n".join(alerts[kind]))[0], 780)
-            fields.append({"name": label, "value": content or link})
+            lines = clean_notes("\n\n".join(alerts[kind]))[0]
+            fields.append({"name": label, "value": alert_excerpt(lines, link)})
     embed = {
         "title": f"Luma {version}",
         "url": url,
