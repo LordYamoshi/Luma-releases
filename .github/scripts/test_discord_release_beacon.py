@@ -123,6 +123,17 @@ Full changelog
             self.assertIn("Read the full changelog on GitHub", field["value"])
             self.assertLessEqual(beacon.units(field["value"]), 1024)
 
+
+    def test_project_pages_banner_is_supported(self):
+        image = "https://lordyamoshi.github.io/Luma-releases/assets/screenshots/orbit.webp"
+        body = (
+            "![Other Pages project](https://lordyamoshi.github.io/other/assets/orbit.webp)\n\n"
+            f"![Orbit on RC1](<{image}>)"
+        )
+        embed = beacon.build_payload(release(body))["embeds"][0]
+        self.assertEqual(embed["image"]["url"], image)
+        self.assertNotIn("![", embed["description"])
+
     def test_no_supported_download_does_not_send(self):
         self.assertIsNone(beacon.build_payload(release("Notes", assets=["updater.nupkg"])))
 

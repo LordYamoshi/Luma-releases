@@ -17,7 +17,8 @@ IMAGE = re.compile(
     r"""(?:[ \t]+(?:"[^"\n]*"|'[^'\n]*'))?\s*\)"""
 )
 IMAGE_HOST = re.compile(
-    r"https://(?:raw\.githubusercontent\.com/LordYamoshi/Luma-releases/"
+    r"https://(?:(?:raw\.githubusercontent\.com/LordYamoshi/Luma-releases/|"
+    r"lordyamoshi\.github\.io/Luma-releases/assets/screenshots/)"
     r"[A-Za-z0-9._/-]+\.(?:png|jpe?g|webp|gif)|"
     r"github\.com/user-attachments/assets/[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12})", re.IGNORECASE,
 )
