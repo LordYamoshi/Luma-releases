@@ -59,6 +59,7 @@ footer{padding:38px 0;border-top:1px solid var(--line);font-size:.85rem}
 <section id="relay" aria-labelledby="relay-title">
 <h2 id="relay-title">Luma Relay for Discord</h2>
 <p>Relay uses the command information Discord sends to verify that the request is genuine and to reply. Installing Relay on your account does not give it access to your message history or DMs.</p>
+<p>When you add Luma Relay to Discord or revoke access, Discord sends Relay an event. Relay keeps daily counts and briefly stores a coded identifier to avoid counting the same event twice. It doesn’t retain Discord profile details or server IDs from these events.</p>
 <h3>Links and downloads</h3>
 <p><code>/luma links</code> and <code>/luma download</code> reply privately with official Luma links. Relay checks Luma’s public GitHub releases for downloads. It does not send your Discord account details to GitHub for that lookup.</p>
 <h3>What happens when you report a bug</h3><p>Relay reporting is being rolled out in stages. The following explains how each reporting option handles information when it is available to you.</p>
